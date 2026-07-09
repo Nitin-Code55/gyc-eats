@@ -23,9 +23,22 @@ app.use((req, res, next) => {
   next();
 });
 
-mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/gyc-eats')
-  .then(() => console.log('MongoDB connected'))
-  .catch(err => console.error('MongoDB connection error:', err));
+const { MongoMemoryServer } = require('mongodb-memory-server');
+const seedData = require('./seed');
+
+let mongoServer;
+const connectDB = async () => {
+  try {
+    mongoServer = await MongoMemoryServer.create();
+    const uri = mongoServer.getUri();
+    await mongoose.connect(uri);
+    console.log(`MongoDB connected (Memory Server) at ${uri}`);
+    await seedData();
+  } catch (err) {
+    console.error('MongoDB connection error:', err);
+  }
+};
+connectDB();
 
 io.on('connection', (socket) => {
   console.log('A user connected:', socket.id);

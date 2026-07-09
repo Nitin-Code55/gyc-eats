@@ -4,6 +4,21 @@ const Vendor = require('../models/Vendor');
 const router = express.Router();
 const { authMiddleware, requireRole } = require('../middleware/auth');
 
+// Public: Search menu items
+router.get('/search/query', async (req, res) => {
+  try {
+    const { q } = req.query;
+    if (!q) return res.json([]);
+    const items = await MenuItem.find({ 
+      name: { $regex: q, $options: 'i' }, 
+      available: true 
+    });
+    res.json(items);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Public: Get menu by vendorId
 router.get('/:vendorId', async (req, res) => {
   try {

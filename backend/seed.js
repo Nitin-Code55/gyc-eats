@@ -6,8 +6,7 @@ const MenuItem = require('./models/MenuItem');
 
 const seedData = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/gyc-eats');
-    console.log('Connected to DB for seeding...');
+    console.log('Seeding data...');
 
     // Clear existing
     await User.deleteMany({});
@@ -45,6 +44,15 @@ const seedData = async () => {
       locationNote: 'Tower F, Ground Floor'
     });
 
+    const desiStreetUser = await User.create({ name: 'Desi Street Food', phone: '8527970143', role: 'vendor', address: 'LKM - Market - Shop No L.G-74' });
+    const desiStreetVendor = await Vendor.create({
+      owner: desiStreetUser._id,
+      businessName: 'Desi Street Food Favorites',
+      category: 'Street Food',
+      description: 'TASTY • FRESH • DESI • BEST IN TOWN. Minimum order ₹200.',
+      locationNote: 'LKM - Market - Shop No L.G-74'
+    });
+
     // 3. Menu Items
     const menuItems = [
       // Vendor 1
@@ -55,7 +63,17 @@ const seedData = async () => {
       { vendor: vendor2._id, name: 'Paneer Pakora (250g)', description: 'Hot and spicy paneer pakoras', price: 80, isVeg: true },
       // Vendor 3
       { vendor: vendor3._id, name: 'Chocolate Truffle Pastry', description: 'Rich chocolate truffle slice', price: 70, isVeg: true },
-      { vendor: vendor3._id, name: 'Chicken Puff', description: 'Flaky puff pastry with savory chicken filling', price: 45, isVeg: false }
+      { vendor: vendor3._id, name: 'Chicken Puff', description: 'Flaky puff pastry with savory chicken filling', price: 45, isVeg: false },
+      // The Featured Meal
+      { vendor: vendor1._id, name: 'Spicy Paneer Tikka', description: 'Hot and fiery paneer tikka straight from the tandoor', price: 250, isVeg: true },
+      // Desi Street Food Favorites
+      { vendor: desiStreetVendor._id, name: 'Chowmein', description: 'Hot • Spicy • Delicious!', price: 50, isVeg: true },
+      { vendor: desiStreetVendor._id, name: 'Chilli-Potato (Half)', description: 'Crispy • Spicy • Addictive!', price: 60, isVeg: true },
+      { vendor: desiStreetVendor._id, name: 'Chilli-Potato (Full)', description: 'Crispy • Spicy • Addictive!', price: 100, isVeg: true },
+      { vendor: desiStreetVendor._id, name: 'Burger', description: 'Juicy • Cheesy • Yummy!', price: 40, isVeg: true },
+      { vendor: desiStreetVendor._id, name: 'Kulche-Chole', description: 'Desi • Tasty • Filling!', price: 60, isVeg: true },
+      { vendor: desiStreetVendor._id, name: 'Fried-Rice-Desi (Half)', description: 'Desi Twist • Full of Flavour!', price: 60, isVeg: true },
+      { vendor: desiStreetVendor._id, name: 'Fried-Rice-Desi (Full)', description: 'Desi Twist • Full of Flavour!', price: 100, isVeg: true }
     ];
 
     const createdItems = await MenuItem.insertMany(menuItems);
@@ -70,12 +88,13 @@ const seedData = async () => {
     vendor3.menu = createdItems.filter(i => i.vendor.equals(vendor3._id)).map(i => i._id);
     await vendor3.save();
 
+    desiStreetVendor.menu = createdItems.filter(i => i.vendor.equals(desiStreetVendor._id)).map(i => i._id);
+    await desiStreetVendor.save();
+
     console.log('Seeding completed successfully!');
-    process.exit(0);
   } catch (error) {
     console.error('Error seeding data:', error);
-    process.exit(1);
   }
 };
 
-seedData();
+module.exports = seedData;

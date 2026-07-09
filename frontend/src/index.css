@@ -3,22 +3,22 @@
 :root {
   --color-primary: #E21818; /* Bright Red */
   --color-primary-dark: #B01010;
-  --color-bg: #0A0A0A; /* Near Black */
-  --color-text: #FFFFFF; /* Stark White */
+  --color-bg: #FDE8ED; /* Soft Pastel Pink */
+  --color-text: #0A0A0A; /* Dark text for contrast */
   --color-accent: #333333; /* Dark Gray */
   --color-white: #FFFFFF;
-  --color-gray-light: #2A2A2A;
-  --color-gray: #888888;
+  --color-gray-light: #E0E0E0;
+  --color-gray: #555555;
 
   --font-heading: 'Anton', sans-serif;
   --font-body: 'Inter', sans-serif;
   
   --border-radius: 0px; /* Sharp brutalist edges */
   --border-radius-lg: 0px;
-  --shadow-sm: 0 10px 20px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 20px 40px rgba(0, 0, 0, 0.8);
-  --glass-bg: rgba(20, 20, 20, 0.85);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --shadow-sm: 0 10px 20px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 20px 40px rgba(0, 0, 0, 0.1);
+  --glass-bg: rgba(253, 232, 237, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.05);
 }
 
 * {
